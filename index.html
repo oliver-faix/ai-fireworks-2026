@@ -35,17 +35,16 @@
       z-index: 1;
     }
 
-    /* Ultra-minimal dark-glass top bar */
+    /* Minimal dark-glass top-right floating bar */
     .top-bar-wrap {
       position: fixed;
       top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
+      right: 16px;
+      z-index: 25;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      max-width: 94vw;
+      align-items: flex-end;
+      max-width: calc(100vw - 24px);
       pointer-events: none;
     }
 
@@ -55,17 +54,17 @@
       gap: 6px;
       padding: 4px;
       border-radius: 9999px;
-      background: rgba(6, 12, 26, 0.52);
+      background: rgba(6, 12, 26, 0.48);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
       pointer-events: auto;
     }
 
     .top-btn {
       height: 28px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 9999px;
       border: 1px solid transparent;
       background: transparent;
@@ -116,23 +115,22 @@
       transform: rotate(180deg);
     }
 
-    /* Builder selector drawer */
+    /* Builder selector dropdown panel */
     .builder-drawer {
       margin-top: 8px;
-      width: min(92vw, 680px);
+      width: min(92vw, 370px);
       padding: 12px;
       border-radius: 16px;
-      background: rgba(5, 10, 22, 0.82);
+      background: rgba(5, 10, 22, 0.86);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
-      pointer-events: auto;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.58);
       opacity: 0;
       transform: translateY(-6px) scale(0.985);
       pointer-events: none;
       transition: opacity 0.18s ease, transform 0.18s ease;
-      max-height: 62vh;
+      max-height: 66vh;
       overflow-y: auto;
     }
 
@@ -178,9 +176,10 @@
       color: #ffffff;
     }
 
+    /* 2-column checklist for all 14 builders */
     .builders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
     }
 
@@ -190,34 +189,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 8px 10px 8px 12px;
+      padding: 7px 9px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       background: rgba(255, 255, 255, 0.03);
-      color: rgba(226, 232, 240, 0.72);
+      color: rgba(226, 232, 240, 0.68);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       cursor: pointer;
-      overflow: hidden;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .builder-pill::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--lab-color);
-      opacity: 0.45;
-      transition: opacity 0.15s ease;
-    }
-
-    .builder-pill:hover:not(:disabled) {
+    .builder-pill:hover {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.2);
       color: #f8fafc;
     }
 
@@ -227,14 +213,26 @@
       color: #ffffff;
     }
 
-    .builder-pill.selected::before {
-      opacity: 1;
-      box-shadow: 0 0 8px var(--lab-color);
+    .builder-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
 
-    .builder-pill:disabled {
-      opacity: 0.32;
-      cursor: not-allowed;
+    .builder-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--lab-color);
+      opacity: 0.45;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .builder-pill.selected .builder-swatch {
+      opacity: 1;
+      box-shadow: 0 0 8px var(--lab-color);
     }
 
     .builder-name {
@@ -250,8 +248,8 @@
       font-variant-numeric: tabular-nums;
       padding: 1px 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(226, 232, 240, 0.78);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(226, 232, 240, 0.72);
       flex-shrink: 0;
     }
 
@@ -264,13 +262,13 @@
     .timeline-dock {
       position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 20px;
       transform: translateX(-50%);
       width: min(92vw, 1080px);
       display: flex;
       align-items: center;
       gap: 14px;
-      z-index: 10;
+      z-index: 15;
       pointer-events: auto;
     }
 
@@ -279,10 +277,10 @@
       height: 34px;
       border-radius: 9999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(6, 12, 26, 0.42);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: rgba(248, 250, 252, 0.88);
+      background: rgba(6, 12, 26, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(248, 250, 252, 0.9);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -306,14 +304,82 @@
       fill: currentColor;
     }
 
+    .speed-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
     .speed-btn {
       width: auto;
-      min-width: 38px;
-      padding: 0 9px;
+      min-width: 42px;
+      padding: 0 10px;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
+    }
+
+    .speed-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    /* Floating dark-glass 4x3 speed selector popover (1x - 12x) */
+    .speed-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 176px;
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(5, 10, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 30;
+    }
+
+    .speed-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .speed-opt {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(226, 232, 240, 0.84);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .speed-opt:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .speed-opt.active {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .right-controls {
@@ -416,18 +482,20 @@
     @media (max-width: 640px) {
       .top-bar-wrap {
         top: 10px;
-      }
-      .builders-grid {
-        grid-template-columns: repeat(2, 1fr);
+        right: 10px;
       }
       .timeline-dock {
-        bottom: 14px;
+        bottom: 12px;
         width: 95vw;
         gap: 8px;
       }
       .ctrl-btn {
         width: 30px;
         height: 30px;
+      }
+      .speed-btn {
+        min-width: 38px;
+        padding: 0 8px;
       }
       .month-label {
         font-size: 8.5px;
@@ -439,11 +507,11 @@
 <body>
   <canvas id="stage"></canvas>
 
-  <!-- Minimal floating dark-glass builder selector & share bar -->
+  <!-- Minimal dark-glass top-right builder selector & share bar -->
   <div class="top-bar-wrap" id="topBarWrap">
     <div class="top-bar">
       <button class="top-btn" id="buildersToggleBtn" aria-expanded="false" aria-controls="builderDrawer">
-        <span id="buildersCountText">Builders (3/10)</span>
+        <span id="buildersCountText">Builders (3/14)</span>
         <svg class="chevron-icon" viewBox="0 0 24 24">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
@@ -492,18 +560,22 @@
 
     <div class="right-controls">
       <button class="ctrl-btn" id="soundBtn" aria-label="Toggle Sound">
-        <svg id="soundOffIcon" viewBox="0 0 24 24">
+        <svg id="soundOffIcon" viewBox="0 0 24 24" style="display: none;">
           <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
           <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
           <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
         </svg>
-        <svg id="soundOnIcon" viewBox="0 0 24 24" style="display: none;">
+        <svg id="soundOnIcon" viewBox="0 0 24 24">
           <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
         </svg>
       </button>
-      <button class="ctrl-btn speed-btn" id="speedBtn" aria-label="Playback Speed">1×</button>
+
+      <div class="speed-wrap" id="speedWrap">
+        <button class="ctrl-btn speed-btn" id="speedBtn" aria-label="Playback Speed" aria-expanded="false">1×</button>
+        <div class="speed-popover" id="speedPopover" role="menu" aria-label="Select Speed"></div>
+      </div>
     </div>
   </div>
 
@@ -513,35 +585,34 @@
 
       // All 14 major AI model builders
       const LABS = {
-        anthropic: { id: 'anthropic', label: 'ANTHROPIC', shortLabel: 'ANTHROPIC', color: '#f59e6b', accents: ['#fbbf24', '#fff7ed', '#ea580c'] },
-        openai:    { id: 'openai',    label: 'OPENAI',    shortLabel: 'OPENAI',    color: '#2dd4bf', accents: ['#10b981', '#e2e8f0', '#5eead4'] },
-        google:    { id: 'google',    label: 'GOOGLE',    shortLabel: 'GOOGLE',    color: '#38bdf8', accents: ['#3b82f6', '#fbbf24', '#34d399'] },
-        qwen:      { id: 'qwen',      label: 'QWEN',      shortLabel: 'QWEN',      color: '#a78bfa', accents: ['#c084fc', '#38bdf8', '#f8fafc'] },
-        mistral:   { id: 'mistral',   label: 'MISTRAL',   shortLabel: 'MISTRAL',   color: '#fb923c', accents: ['#facc15', '#f97316', '#fff7ed'] },
-        nvidia:    { id: 'nvidia',    label: 'NVIDIA',    shortLabel: 'NVIDIA',    color: '#84cc16', accents: ['#bef264', '#22c55e', '#f8fafc'] },
-        minimax:   { id: 'minimax',   label: 'MINIMAX',   shortLabel: 'MINIMAX',   color: '#f472b6', accents: ['#fb7185', '#c084fc', '#fde047'] },
-        zai:       { id: 'zai',       label: 'Z.AI',      shortLabel: 'Z.AI',      color: '#22d3ee', accents: ['#67e8f9', '#3b82f6', '#f8fafc'] },
-        meta:      { id: 'meta',      label: 'META',      shortLabel: 'META',      color: '#60a5fa', accents: ['#3b82f6', '#93c5fd', '#ffffff'] },
-        xai:       { id: 'xai',       label: 'xAI',       shortLabel: 'xAI',       color: '#e2e8f0', accents: ['#ffffff', '#94a3b8', '#38bdf8'] },
-        bytedance: { id: 'bytedance', label: 'BYTEDANCE', shortLabel: 'BYTEDANCE', color: '#facc15', accents: ['#fbbf24', '#38bdf8', '#f472b6'] },
-        xiaomi:    { id: 'xiaomi',    label: 'XIAOMI',    shortLabel: 'XIAOMI',    color: '#f97316', accents: ['#fb923c', '#fde047', '#fff7ed'] },
-        deepseek:  { id: 'deepseek',  label: 'DEEPSEEK',  shortLabel: 'DEEPSEEK',  color: '#818cf8', accents: ['#6366f1', '#38bdf8', '#e0e7ff'] },
-        moonshot:  { id: 'moonshot',  label: 'KIMI',      shortLabel: 'KIMI',      color: '#fb7185', accents: ['#f43f5e', '#fda4af', '#fef08a'] }
+        anthropic: { id: 'anthropic', label: 'ANTHROPIC', color: '#f59e6b', accents: ['#fbbf24', '#fff7ed', '#ea580c'] },
+        openai:    { id: 'openai',    label: 'OPENAI',    color: '#2dd4bf', accents: ['#10b981', '#e2e8f0', '#5eead4'] },
+        google:    { id: 'google',    label: 'GOOGLE',    color: '#38bdf8', accents: ['#3b82f6', '#fbbf24', '#34d399'] },
+        qwen:      { id: 'qwen',      label: 'QWEN',      color: '#a78bfa', accents: ['#c084fc', '#38bdf8', '#f8fafc'] },
+        mistral:   { id: 'mistral',   label: 'MISTRAL',   color: '#fb923c', accents: ['#facc15', '#f97316', '#fff7ed'] },
+        xai:       { id: 'xai',       label: 'xAI',       color: '#e2e8f0', accents: ['#ffffff', '#94a3b8', '#38bdf8'] },
+        minimax:   { id: 'minimax',   label: 'MINIMAX',   color: '#f472b6', accents: ['#fb7185', '#c084fc', '#fde047'] },
+        nvidia:    { id: 'nvidia',    label: 'NVIDIA',    color: '#84cc16', accents: ['#bef264', '#22c55e', '#f8fafc'] },
+        zai:       { id: 'zai',       label: 'Z.AI',      color: '#60a5fa', accents: ['#93c5fd', '#3b82f6', '#f8fafc'] },
+        meta:      { id: 'meta',      label: 'META',      color: '#0ea5e9', accents: ['#38bdf8', '#bae6fd', '#ffffff'] },
+        bfl:       { id: 'bfl',       label: 'BFL',       color: '#facc15', accents: ['#fde047', '#f59e0b', '#fffbeb'] },
+        bytedance: { id: 'bytedance', label: 'BYTEDANCE', color: '#22d3ee', accents: ['#67e8f9', '#38bdf8', '#f472b6'] },
+        deepseek:  { id: 'deepseek',  label: 'DEEPSEEK',  color: '#818cf8', accents: ['#6366f1', '#38bdf8', '#e0e7ff'] },
+        moonshot:  { id: 'moonshot',  label: 'MOONSHOT',  color: '#f87171', accents: ['#fb7185', '#fca5a5', '#fef08a'] }
       };
 
       const LAB_ORDER = [
-        'anthropic', 'openai', 'google', 'qwen', 'mistral', 'nvidia', 'minimax',
-        'zai', 'meta', 'xai', 'bytedance', 'xiaomi', 'deepseek', 'moonshot'
+        'anthropic', 'openai', 'google', 'qwen', 'mistral', 'xai', 'minimax',
+        'nvidia', 'zai', 'meta', 'bfl', 'bytedance', 'deepseek', 'moonshot'
       ];
 
       const PRESETS = [
         { name: 'Big 3',        labs: ['anthropic', 'openai', 'google'] },
         { name: 'US Labs',      labs: ['anthropic', 'openai', 'google', 'meta', 'xai', 'nvidia'] },
-        { name: 'Open Weights', labs: ['qwen', 'mistral', 'nvidia', 'deepseek', 'zai', 'minimax'] },
-        { name: 'Top 10',       labs: ['google', 'openai', 'qwen', 'mistral', 'anthropic', 'nvidia', 'minimax', 'zai', 'meta', 'xai'] }
+        { name: 'Open Weights', labs: ['google', 'qwen', 'mistral', 'nvidia', 'zai', 'deepseek', 'meta', 'bfl'] },
+        { name: 'All 14',       labs: [...LAB_ORDER] }
       ];
 
-      // Harmonize a 3-color palette around each builder's signature color and effect modality
       function paletteFor(labId, effect) {
         const lab = LABS[labId];
         const base = lab.color;
@@ -570,7 +641,8 @@
         }
       }
 
-      // Raw verified 2026 release dataset (14 builders, 267 releases through Dec 18, 2026)
+      // Complete verified 2026 release dataset across all 14 builders
+      // Format: [dayOfYear, labId, modelName, effectType, scale]
       const RAW_RELEASES = [
         // 1. ANTHROPIC (14)
         [5, 'anthropic', 'Constitutional Classifiers++', 'ring', 0.85],
@@ -606,7 +678,7 @@
         [154, 'openai', 'GPT-Rosalind-5.5', 'helix', 1.1],
         [187, 'openai', 'GPT-Realtime-2.1', 'strobe', 0.95],
         [189, 'openai', 'GPT-Live-1', 'willow', 1.15],
-        [190, 'openai', 'GPT-5.6 Sol, Terra & Luna', 'bouquet', 1.3],
+        [190, 'openai', 'GPT-5.6 Sol Terra & Luna', 'bouquet', 1.3],
         [209, 'openai', 'GPT Transcribe & Live', 'leaves', 0.85],
         [222, 'openai', 'GPT-5.6-Cyber', 'crossette', 1.0],
         [246, 'openai', 'GPT-6 Astra', 'kamuro', 1.45],
@@ -692,148 +764,140 @@
         [351, 'google', 'EmbeddingGemma Biomed', 'double_ring', 0.9],
         [352, 'google', 'Gemini Helium', 'chrysanthemum', 1.45],
 
-        // 4. QWEN (25)
-        [22, 'qwen', 'Qwen3-TTS', 'leaves', 0.85],
-        [29, 'qwen', 'Qwen3-ASR & ForcedAligner', 'comet', 0.85],
-        [47, 'qwen', 'Qwen3.5 & 3.5-Plus', 'chrysanthemum', 1.2],
-        [51, 'qwen', 'Qwen3-Coder-Next', 'crossette', 1.05],
-        [61, 'qwen', 'Qwen3.5 Small', 'comet', 0.85],
-        [62, 'qwen', 'Qwen-Image 2.0', 'dahlia', 1.05],
-        [85, 'qwen', 'Qwen3.5-Omni', 'waterfall', 1.1],
-        [86, 'qwen', 'Wan 2.6', 'waterfall', 1.15],
-        [91, 'qwen', 'Qwen3.6-Plus', 'chrysanthemum', 1.15],
-        [106, 'qwen', 'Qwen3.6-35B-A3B', 'bouquet', 1.0],
+        // 4. QWEN (17)
+        [47, 'qwen', 'Qwen3.5', 'bouquet', 1.15],
+        [47, 'qwen', 'Qwen3.5-Plus', 'chrysanthemum', 1.2],
+        [61, 'qwen', 'Qwen3.5 Small', 'comet', 0.9],
+        [92, 'qwen', 'Qwen3.6-Plus', 'chrysanthemum', 1.15],
+        [104, 'qwen', 'Qwen3.6-Max-Preview', 'kamuro', 1.3],
+        [106, 'qwen', 'Qwen3.6', 'bouquet', 1.15],
         [112, 'qwen', 'Qwen3.6-27B', 'peony', 0.95],
-        [139, 'qwen', 'Qwen3.7-Max', 'kamuro', 1.3],
-        [146, 'qwen', 'Qwen3.7-Plus', 'chrysanthemum', 1.1],
-        [202, 'qwen', 'Qwen3.7-Flash', 'comet', 0.9],
+        [140, 'qwen', 'Qwen3.7-Max', 'kamuro', 1.35],
+        [152, 'qwen', 'Qwen3.7-Plus', 'chrysanthemum', 1.15],
+        [202, 'qwen', 'Qwen3.7-Flash', 'comet', 0.95],
         [215, 'qwen', 'Qwen3.8-Max', 'kamuro', 1.35],
-        [222, 'qwen', 'Qwen 3.0 Realtime Speech', 'strobe', 1.05],
-        [223, 'qwen', 'Qwen-Image 3.0 Pro', 'dahlia', 1.15],
-        [224, 'qwen', 'Qwen3.8-2.4T-A95B', 'bouquet', 1.35],
         [226, 'qwen', 'Qwen3.8-27B', 'peony', 0.95],
-        [238, 'qwen', 'Qwen3.8-Flash & Flash-Next', 'comet', 1.0],
-        [245, 'qwen', 'Qwen3.8-Max-0902', 'crossette', 1.15],
-        [261, 'qwen', 'Qwen3.8-Omni-Flash', 'waterfall', 1.15],
-        [262, 'qwen', 'Qwen3.8-LiveTranslate', 'ring', 0.95],
+        [232, 'qwen', 'Qwen3.8-2.4T-A95B', 'bouquet', 1.35],
+        [238, 'qwen', 'Qwen3.8-Flash-Next', 'crossette', 1.05],
+        [245, 'qwen', 'Qwen3.8-Max-0902', 'kamuro', 1.35],
         [320, 'qwen', 'Qwen4-Max', 'kamuro', 1.45],
         [338, 'qwen', 'Qwen4-35B-A3B', 'bouquet', 1.2],
 
-        // 5. MISTRAL (15)
-        [41, 'mistral', 'Voxtral Transcribe 2 & Realtime', 'strobe', 0.95],
+        // 5. MISTRAL (13)
+        [35, 'mistral', 'Voxtral Mini Transcribe 2', 'leaves', 0.9],
+        [71, 'mistral', 'Mistral Moderation 2', 'ring', 0.9],
         [75, 'mistral', 'Mistral Small 4', 'bouquet', 1.1],
-        [79, 'mistral', 'Leanstral', 'crossette', 0.95],
-        [82, 'mistral', 'Voxtral TTS', 'leaves', 0.9],
-        [112, 'mistral', 'Mistral Medium 3.5', 'chrysanthemum', 1.15],
-        [142, 'mistral', 'Leanstral 1.5', 'crossette', 1.0],
-        [174, 'mistral', 'Mistral OCR 4', 'ring', 0.95],
-        [189, 'mistral', 'Robostral Navigate', 'palm', 1.05],
-        [272, 'mistral', 'Mistral OCR 4.1', 'ring', 0.95],
-        [279, 'mistral', 'Mistral Large 4 (Le Chonk)', 'kamuro', 1.4],
-        [288, 'mistral', 'Timestral', 'cyclone', 0.95],
-        [301, 'mistral', 'Voxtral 3 Suite', 'strobe', 1.1],
-        [334, 'mistral', 'Mistral Multimodal Embed', 'double_ring', 0.95],
-        [337, 'mistral', 'Mistral Crash Dynamics', 'palm', 1.1],
-        [351, 'mistral', 'Mistral 5 Flash & Nano', 'kamuro', 1.4],
+        [79, 'mistral', 'Voxtral TTS', 'leaves', 0.9],
+        [84, 'mistral', 'Leanstral', 'crossette', 1.0],
+        [118, 'mistral', 'Mistral Medium 3.5', 'chrysanthemum', 1.15],
+        [174, 'mistral', 'Mistral OCR 4', 'double_ring', 0.95],
+        [197, 'mistral', 'Mistral OCR 4.1', 'double_ring', 0.95],
+        [279, 'mistral', 'Mistral Large 4', 'kamuro', 1.4],
+        [293, 'mistral', 'Voxtral 3', 'strobe', 1.1],
+        [334, 'mistral', 'Clipstral', 'double_ring', 0.95],
+        [337, 'mistral', 'Crashtral', 'palm', 1.1],
+        [351, 'mistral', 'Mistral 5 Flash & Nano', 'bouquet', 1.35],
 
-        // 6. NVIDIA (12)
-        [70, 'nvidia', 'Nemotron 3 Super', 'chrysanthemum', 1.15],
-        [75, 'nvidia', 'Nemotron 3 Nano 4B', 'comet', 0.9],
-        [75, 'nvidia', 'Nemotron 3 Omni & VoiceChat', 'strobe', 1.05],
-        [75, 'nvidia', 'Cosmos 3', 'aurora', 1.25],
-        [75, 'nvidia', 'Isaac GR00T N1.7', 'palm', 1.15],
-        [75, 'nvidia', 'Alpamayo 1.5', 'ring', 1.05],
-        [75, 'nvidia', 'Proteina Complexa', 'helix', 1.1],
-        [155, 'nvidia', 'Nemotron 3 Ultra', 'kamuro', 1.35],
-        [335, 'nvidia', 'Alpamayo 2 Edge', 'palm', 1.2],
-        [335, 'nvidia', 'CodonFM 5B', 'helix', 1.15],
-        [335, 'nvidia', 'Kumo Transaction', 'double_ring', 0.95],
-        [349, 'nvidia', 'Nemotron 3.5 Decision', 'ring', 1.1],
+        // 6. xAI (13)
+        [28, 'xai', 'Grok Imagine Video', 'waterfall', 1.1],
+        [69, 'xai', 'Grok 4.20', 'chrysanthemum', 1.2],
+        [107, 'xai', 'Grok TTS', 'leaves', 0.9],
+        [120, 'xai', 'Grok 4.3', 'kamuro', 1.25],
+        [149, 'xai', 'Grok Build 0.1', 'crossette', 1.05],
+        [167, 'xai', 'Grok Imagine Video 1.5', 'waterfall', 1.2],
+        [189, 'xai', 'Grok 4.5', 'chrysanthemum', 1.2],
+        [210, 'xai', 'Grok Voice 2.0', 'strobe', 1.0],
+        [219, 'xai', 'Grok Imagine Image 2.0', 'dahlia', 1.15],
+        [224, 'xai', 'Grok 4.6', 'kamuro', 1.3],
+        [261, 'xai', 'Grok STT', 'leaves', 0.9],
+        [264, 'xai', 'Grok 4.7', 'kamuro', 1.4],
+        [288, 'xai', 'Grok Voice 3.0', 'willow', 1.15],
 
         // 7. MINIMAX (12)
-        [16, 'minimax', 'Music 2.5', 'tourbillon', 0.95],
-        [23, 'minimax', 'Speech 2.8', 'leaves', 0.9],
-        [45, 'minimax', 'MiniMax M2.5', 'chrysanthemum', 1.1],
-        [74, 'minimax', 'Music 2.5+', 'tourbillon', 0.95],
+        [16, 'minimax', 'Music-2.5', 'tourbillon', 0.95],
+        [23, 'minimax', 'Speech-2.8', 'leaves', 0.9],
+        [43, 'minimax', 'MiniMax M2.5', 'chrysanthemum', 1.1],
+        [69, 'minimax', 'Music-2.5+', 'tourbillon', 0.95],
         [77, 'minimax', 'MiniMax M2.7', 'crossette', 1.1],
-        [105, 'minimax', 'Music 2.6', 'tourbillon', 1.0],
-        [152, 'minimax', 'MiniMax M3', 'chrysanthemum', 1.25],
-        [197, 'minimax', 'Music 3.0', 'tourbillon', 1.15],
-        [212, 'minimax', 'MiniMax H3 Video', 'waterfall', 1.25],
-        [292, 'minimax', 'MiniMax M3.1 Flash', 'comet', 1.15],
+        [105, 'minimax', 'Music-2.6', 'tourbillon', 1.0],
+        [152, 'minimax', 'MiniMax M3', 'kamuro', 1.3],
+        [197, 'minimax', 'Music-3.0', 'tourbillon', 1.15],
+        [212, 'minimax', 'MiniMax H3', 'waterfall', 1.25],
+        [292, 'minimax', 'MiniMax M3.1 Flash', 'comet', 1.1],
         [314, 'minimax', 'MiniMax H3 Image', 'dahlia', 1.2],
         [337, 'minimax', 'MiniMax M4', 'kamuro', 1.45],
 
-        // 8. Z.AI (10)
+        // 8. NVIDIA (11)
+        [70, 'nvidia', 'Nemotron 3 Super', 'chrysanthemum', 1.15],
+        [75, 'nvidia', 'Nemotron 3 Nano 4B', 'comet', 0.9],
+        [118, 'nvidia', 'Nemotron 3 Nano Omni', 'aurora', 1.2],
+        [155, 'nvidia', 'Nemotron 3 Ultra', 'kamuro', 1.35],
+        [223, 'nvidia', 'Nemotron 3.5 Lightning', 'comet', 1.0],
+        [288, 'nvidia', 'Nemotron 3.5 Super VL & Bolt 74B', 'bouquet', 1.25],
+        [289, 'nvidia', 'Nemotron Labs Dory 1.0', 'peony', 1.0],
+        [290, 'nvidia', 'Nemotron 3.5 Parse', 'double_ring', 0.95],
+        [296, 'nvidia', 'Nemotron 3.5 Bolt E4B', 'comet', 0.95],
+        [335, 'nvidia', 'CodonFM 5B & Alpamayo 2 Edge', 'helix', 1.2],
+        [349, 'nvidia', 'Nemotron 3.5 Decision', 'strobe', 1.1],
+
+        // 9. Z.AI (11)
         [14, 'zai', 'GLM-Image', 'dahlia', 1.0],
-        [34, 'zai', 'GLM-OCR', 'ring', 0.9],
+        [19, 'zai', 'GLM-4.7-Flash', 'comet', 0.9],
+        [34, 'zai', 'GLM-OCR', 'double_ring', 0.9],
         [43, 'zai', 'GLM-5', 'kamuro', 1.3],
         [74, 'zai', 'GLM-5-Turbo', 'comet', 0.95],
         [97, 'zai', 'GLM-5.1', 'chrysanthemum', 1.15],
-        [167, 'zai', 'GLM-5.2', 'chrysanthemum', 1.2],
+        [167, 'zai', 'GLM-5.2', 'kamuro', 1.3],
         [226, 'zai', 'GLM-5.3', 'crossette', 1.25],
-        [238, 'zai', 'GLM-5.3-Flash', 'comet', 0.95],
+        [238, 'zai', 'GLM-5.3-Flash', 'bouquet', 1.05],
         [285, 'zai', 'GLM-Legal', 'ring', 0.95],
         [327, 'zai', 'GLM-5.4', 'kamuro', 1.4],
 
-        // 9. META (10)
+        // 10. META (9)
         [98, 'meta', 'Muse Spark', 'chrysanthemum', 1.2],
-        [190, 'meta', 'Muse Spark 1.1', 'chrysanthemum', 1.15],
-        [217, 'meta', 'Muse Spark 1.2', 'crossette', 1.1],
-        [245, 'meta', 'Muse Spark 1.3', 'chrysanthemum', 1.15],
-        [285, 'meta', 'Muse Wonder & Full', 'kamuro', 1.4],
-        [309, 'meta', 'Muse Realtime Voice', 'strobe', 1.05],
-        [313, 'meta', 'Muse Ember 1.0', 'comet', 0.95],
-        [342, 'meta', 'Muse Ember 1.1', 'comet', 1.0],
-        [352, 'meta', 'Muse Glimmer 1.5', 'bouquet', 1.15],
-        [352, 'meta', 'DeFormer', 'tourbillon', 1.0],
+        [192, 'meta', 'Muse Spark 1.1', 'peony', 1.1],
+        [251, 'meta', 'Muse Spark 1.3', 'chrysanthemum', 1.15],
+        [285, 'meta', 'Muse Wonder & Wonder Full', 'kamuro', 1.4],
+        [288, 'meta', 'Muse Spark Open', 'bouquet', 1.2],
+        [313, 'meta', 'Muse Ember', 'comet', 0.95],
+        [342, 'meta', 'Muse Ember 1.1', 'peony', 1.0],
+        [350, 'meta', 'Muse Image 2.0 & Video 2', 'waterfall', 1.3],
+        [352, 'meta', 'Muse Glimmer 1.5', 'crossette', 1.15],
 
-        // 10. xAI (9)
-        [69, 'xai', 'Grok 4.20 & Multi-Agent', 'chrysanthemum', 1.2],
-        [120, 'xai', 'Grok 4.3', 'peony', 1.05],
-        [134, 'xai', 'Grok Build 0.1', 'crossette', 1.0],
-        [189, 'xai', 'Grok 4.5', 'chrysanthemum', 1.2],
-        [204, 'xai', 'Grok Voice 2.0', 'strobe', 1.0],
-        [219, 'xai', 'Grok Imagine Image 2.0', 'dahlia', 1.15],
-        [224, 'xai', 'Grok 4.6', 'chrysanthemum', 1.25],
-        [260, 'xai', 'Grok Imagine Video 1.5', 'waterfall', 1.2],
-        [264, 'xai', 'Grok 4.7', 'kamuro', 1.35],
+        // 11. BLACK FOREST LABS (9)
+        [15, 'bfl', 'FLUX.2 [klein]', 'dahlia', 1.05],
+        [204, 'bfl', 'FLUX 3 Early Access', 'aurora', 1.25],
+        [216, 'bfl', 'FLUX 3 Video', 'waterfall', 1.2],
+        [266, 'bfl', 'FLUX 3 Action', 'palm', 1.15],
+        [274, 'bfl', 'FLUX 3 Image', 'dahlia', 1.2],
+        [288, 'bfl', 'FLUX 3 Image Klein', 'bouquet', 1.1],
+        [292, 'bfl', 'FLUX 3 Max', 'waterfall', 1.3],
+        [337, 'bfl', 'FLUX 3.1 Image & FLUNG 8B', 'peeling_dahlia', 1.3],
+        [343, 'bfl', 'FLUX 3.1 Video', 'waterfall', 1.3],
 
-        // 11. BYTEDANCE (9)
-        [46, 'bytedance', 'Doubao Seed 2.0', 'chrysanthemum', 1.15],
-        [118, 'bytedance', 'Seed 2.0 Audio', 'peony', 0.95],
-        [174, 'bytedance', 'Seed 2.1 Pro & Turbo', 'chrysanthemum', 1.2],
-        [174, 'bytedance', 'Seed-Evolving', 'crossette', 1.1],
+        // 12. BYTEDANCE SEED (7)
+        [43, 'bytedance', 'Seedance 2.0', 'waterfall', 1.15],
+        [45, 'bytedance', 'Seed 2.0', 'chrysanthemum', 1.15],
+        [174, 'bytedance', 'Seed 2.1 Pro & Turbo', 'crossette', 1.2],
+        [189, 'bytedance', 'Seedream 5.0 Pro', 'dahlia', 1.2],
         [212, 'bytedance', 'Seedance 2.5', 'waterfall', 1.25],
-        [258, 'bytedance', 'Seed 2.1 1M', 'bouquet', 1.1],
-        [309, 'bytedance', 'Seed-Evolving Update', 'crossette', 1.05],
-        [349, 'bytedance', 'Seed World 1.0', 'aurora', 1.35],
-        [350, 'bytedance', 'Seedance 2.6 & Flash', 'waterfall', 1.25],
-
-        // 12. XIAOMI (8)
-        [12, 'xiaomi', 'MiMo-V2-Flash 0112', 'comet', 0.9],
-        [35, 'xiaomi', 'MiMo-V2-Flash Coding', 'crossette', 0.95],
-        [77, 'xiaomi', 'MiMo-V2-Pro', 'chrysanthemum', 1.15],
-        [77, 'xiaomi', 'MiMo-V2-Omni', 'waterfall', 1.1],
-        [77, 'xiaomi', 'MiMo-V2-TTS', 'leaves', 0.9],
-        [113, 'xiaomi', 'MiMo-V2.5 Pro & TTS', 'kamuro', 1.25],
-        [153, 'xiaomi', 'MiMo-V2.5-ASR', 'strobe', 0.9],
-        [265, 'xiaomi', 'MiMo-V2.6 Series', 'kamuro', 1.3],
+        [313, 'bytedance', 'Seedream 5.5', 'peeling_dahlia', 1.3],
+        [319, 'bytedance', 'Seedance 2.5 Flash', 'waterfall', 1.2],
 
         // 13. DEEPSEEK (6)
-        [114, 'deepseek', 'DeepSeek-V4 Preview', 'kamuro', 1.35],
-        [212, 'deepseek', 'DeepSeek-V4-Flash', 'comet', 1.1],
-        [225, 'deepseek', 'DeepSeek-V4-Pro', 'kamuro', 1.35],
-        [253, 'deepseek', 'DeepSeek-V4.1-Flash', 'chrysanthemum', 1.25],
-        [290, 'deepseek', 'DeepSeek-V4.1-Flash 1017', 'crossette', 1.1],
-        [348, 'deepseek', 'DeepSeek-V4.1-Flash 1214', 'kamuro', 1.35],
+        [114, 'deepseek', 'DeepSeek-V4 Pro & Flash', 'kamuro', 1.35],
+        [212, 'deepseek', 'DeepSeek-V4-Flash-0731', 'comet', 1.05],
+        [225, 'deepseek', 'DeepSeek-V4-Pro-0813', 'kamuro', 1.35],
+        [253, 'deepseek', 'DeepSeek-V4.1-Flash', 'crossette', 1.2],
+        [290, 'deepseek', 'DeepSeek-V4.1-Flash-1017', 'chrysanthemum', 1.2],
+        [348, 'deepseek', 'DeepSeek-V4.1-Flash-1214', 'chrysanthemum', 1.3],
 
-        // 14. KIMI / MOONSHOT (5)
-        [26, 'moonshot', 'Kimi K2.5', 'chrysanthemum', 1.15],
-        [105, 'moonshot', 'Kimi K2.6', 'chrysanthemum', 1.15],
-        [166, 'moonshot', 'Kimi K2.7 Code', 'crossette', 1.1],
+        // 14. MOONSHOT (5)
+        [27, 'moonshot', 'Kimi K2.5', 'chrysanthemum', 1.15],
+        [110, 'moonshot', 'Kimi K2.6', 'peony', 1.1],
+        [163, 'moonshot', 'Kimi K2.7 Code', 'crossette', 1.15],
         [197, 'moonshot', 'Kimi K3', 'kamuro', 1.4],
-        [297, 'moonshot', 'Kimi K3.1 Pro', 'kamuro', 1.45]
+        [296, 'moonshot', 'Kimi K3.1 Pro', 'kamuro', 1.45]
       ];
 
       // Hydrate releases with palettes and compute per-builder counts
@@ -854,15 +918,14 @@
       const MONTH_START_DAYS = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
       const TOTAL_DAYS = 365;
       const BASE_DURATION_SEC = 60;
-      const START_DELAY_MS = 1000;
-      const SPEEDS = [1, 2, 0.5];
-      const MAX_BUILDERS = 10;
+      const MAX_BUILDERS = 14;
       const MIN_BUILDERS = 1;
       const PARTICLE_CAP = 3200;
 
-      // DOM elements
+      // DOM references
       const canvas = document.getElementById('stage');
       const ctx = canvas.getContext('2d');
+      const topBarWrap = document.getElementById('topBarWrap');
       const buildersToggleBtn = document.getElementById('buildersToggleBtn');
       const buildersCountText = document.getElementById('buildersCountText');
       const builderDrawer = document.getElementById('builderDrawer');
@@ -878,7 +941,9 @@
       const soundBtn = document.getElementById('soundBtn');
       const soundOnIcon = document.getElementById('soundOnIcon');
       const soundOffIcon = document.getElementById('soundOffIcon');
+      const speedWrap = document.getElementById('speedWrap');
       const speedBtn = document.getElementById('speedBtn');
+      const speedPopover = document.getElementById('speedPopover');
       const railContainer = document.getElementById('railContainer');
       const railTrack = document.getElementById('railTrack');
       const railProgress = document.getElementById('railProgress');
@@ -886,7 +951,7 @@
       const diamondHandle = document.getElementById('diamondHandle');
       const monthsRow = document.getElementById('monthsRow');
 
-      // Offscreen canvas for luminous fading firework trails
+      // Offscreen canvas for persistent fading firework trails & crisp reflections
       const skyCanvas = document.createElement('canvas');
       const skyCtx = skyCanvas.getContext('2d');
 
@@ -899,21 +964,20 @@
       // Active selection state
       let selectedLabs = [];
       let activeReleases = [];
-      let labPositions = {}; // id -> xFrac (0..1)
+      let labPositions = {};
       let padPulse = {};
       LAB_ORDER.forEach(id => { padPulse[id] = 0; });
 
-      // Playback state (starts paused; 1s delay after Play; stops cleanly at Dec 31)
+      // Playback state (starts paused at Jan 1; NO 1-second delay; stops cleanly at Dec end)
       let isPlaying = false;
-      let isPendingStart = false;
-      let startDelayTimer = null;
-      let speedIndex = 0;
+      let playbackSpeed = 1; // 1..12
       let currentDay = 1;
       let lastTimestamp = 0;
       let isDragging = false;
       let lastScrubLaunchTime = 0;
       let activeMonthIndex = 0;
       let drawerOpen = false;
+      let speedOpen = false;
       let shareResetTimer = null;
 
       // Visual state
@@ -923,51 +987,65 @@
       let labels = [];
       let skyFlash = 0;
 
-      // Web Audio synthesizer
+      // Web Audio synthesizer (Sound ON by default + DynamicsCompressorNode + rate limiting)
       let audioCtx = null;
-      let soundEnabled = false;
+      let masterGain = null;
+      let compressor = null;
+      let soundEnabled = true;
       let noiseBuffer = null;
+      let burstSoundTimes = [];
+      let lastLaunchSoundTime = 0;
 
-      // Parse initial selection from URL (?labs=anthropic,openai,google)
-      function parseInitialLabs() {
+      // Parse initial ?labs= and ?speed= from URL
+      function parseInitialState() {
+        let labs = ['anthropic', 'openai', 'google'];
+        let speed = 1;
         try {
           const params = new URLSearchParams(window.location.search);
-          const raw = params.get('labs');
-          if (raw) {
-            const parsed = raw
+          const rawLabs = params.get('labs');
+          if (rawLabs) {
+            const parsed = rawLabs
               .split(',')
               .map(s => s.trim().toLowerCase())
               .filter(id => Boolean(LABS[id]));
             const unique = [...new Set(parsed)].slice(0, MAX_BUILDERS);
             if (unique.length >= MIN_BUILDERS) {
-              return unique;
+              labs = unique;
             }
           }
+          const rawSpeed = parseInt(params.get('speed'), 10);
+          if (!isNaN(rawSpeed) && rawSpeed >= 1 && rawSpeed <= 12) {
+            speed = rawSpeed;
+          }
         } catch (_) {}
-        return ['anthropic', 'openai', 'google'];
+        return { labs, speed };
       }
 
-      // Sync selected builder IDs to URL query string
+      // Sync selected labs and speed to URL query string
       function syncURL() {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set('labs', selectedLabs.join(','));
+          if (playbackSpeed > 1) {
+            url.searchParams.set('speed', String(playbackSpeed));
+          } else {
+            url.searchParams.delete('speed');
+          }
           window.history.replaceState({}, '', url.toString());
         } catch (_) {}
       }
 
-      // Compute even horizontal barge positions for 1..10 active builders
+      // Evenly distribute selected builders horizontally inside 6%..94% of viewport width
       function recomputeLayout() {
         const n = selectedLabs.length;
         labPositions = {};
         if (n === 1) {
           labPositions[selectedLabs[0]] = 0.5;
         } else {
-          // Generous margins for few builders, wider spread for 6-10 builders
-          const margin = n <= 3 ? 0.20 : n <= 5 ? 0.13 : 0.08;
-          const span = 1 - margin * 2;
+          const padLeft = 0.06;
+          const span = 0.88;
           selectedLabs.forEach((id, idx) => {
-            labPositions[id] = margin + (idx / (n - 1)) * span;
+            labPositions[id] = padLeft + ((idx + 0.5) / n) * span;
           });
         }
       }
@@ -999,30 +1077,58 @@
         builderDrawer.classList.toggle('open', drawerOpen);
         buildersToggleBtn.classList.toggle('active', drawerOpen);
         buildersToggleBtn.setAttribute('aria-expanded', String(drawerOpen));
+        if (open && speedOpen) setSpeedOpen(false);
       }
 
-      function cancelPendingStart() {
-        if (startDelayTimer !== null) {
-          clearTimeout(startDelayTimer);
-          startDelayTimer = null;
+      function setSpeedOpen(open) {
+        speedOpen = open;
+        speedPopover.classList.toggle('open', speedOpen);
+        speedBtn.classList.toggle('active', speedOpen);
+        speedBtn.setAttribute('aria-expanded', String(speedOpen));
+        if (open && drawerOpen) setDrawerOpen(false);
+      }
+
+      function setSpeed(val) {
+        playbackSpeed = Math.max(1, Math.min(12, val));
+        speedBtn.textContent = `${playbackSpeed}×`;
+        syncURL();
+        const opts = speedPopover.children;
+        for (let i = 0; i < opts.length; i++) {
+          opts[i].classList.toggle('active', i + 1 === playbackSpeed);
         }
-        isPendingStart = false;
+      }
+
+      function buildSpeedPopover() {
+        speedPopover.innerHTML = '';
+        for (let s = 1; s <= 12; s++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'speed-opt' + (s === playbackSpeed ? ' active' : '');
+          btn.textContent = `${s}×`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setSpeed(s);
+            setSpeedOpen(false);
+          });
+          speedPopover.appendChild(btn);
+        }
       }
 
       function updatePlayButtonUI() {
-        const active = isPlaying || isPendingStart;
-        pauseIcon.style.display = active ? 'block' : 'none';
-        playIcon.style.display = active ? 'none' : 'block';
+        pauseIcon.style.display = isPlaying ? 'block' : 'none';
+        playIcon.style.display = isPlaying ? 'none' : 'block';
       }
 
-      // Render top bar count, preset chips, and 14 builder pills
+      function updateSoundButtonUI() {
+        soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
+        soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
+      }
+
+      // Render top-right builder count, presets, and 2-column checklist of all 14 builders
       function renderSelectorUI() {
         buildersCountText.textContent = `Builders (${selectedLabs.length}/${MAX_BUILDERS})`;
-
         const selectedSet = new Set(selectedLabs);
-        const atMax = selectedLabs.length >= MAX_BUILDERS;
 
-        // Preset chips
         presetsRow.innerHTML = '';
         PRESETS.forEach(preset => {
           const btn = document.createElement('button');
@@ -1038,7 +1144,6 @@
           presetsRow.appendChild(btn);
         });
 
-        // 14 Builder pills
         buildersGrid.innerHTML = '';
         LAB_ORDER.forEach(id => {
           const lab = LABS[id];
@@ -1047,19 +1152,25 @@
           pill.type = 'button';
           pill.className = 'builder-pill' + (isSelected ? ' selected' : '');
           pill.style.setProperty('--lab-color', lab.color);
-          if (!isSelected && atMax) {
-            pill.disabled = true;
-          }
+
+          const leftWrap = document.createElement('span');
+          leftWrap.className = 'builder-left';
+
+          const swatch = document.createElement('span');
+          swatch.className = 'builder-swatch';
 
           const nameSpan = document.createElement('span');
           nameSpan.className = 'builder-name';
           nameSpan.textContent = lab.label;
 
+          leftWrap.appendChild(swatch);
+          leftWrap.appendChild(nameSpan);
+
           const countSpan = document.createElement('span');
           countSpan.className = 'builder-count';
           countSpan.textContent = String(LAB_COUNTS[id]);
 
-          pill.appendChild(nameSpan);
+          pill.appendChild(leftWrap);
           pill.appendChild(countSpan);
 
           pill.addEventListener('click', () => {
@@ -1067,7 +1178,6 @@
               if (selectedLabs.length <= MIN_BUILDERS) return;
               applySelection(selectedLabs.filter(x => x !== id), true);
             } else {
-              if (selectedLabs.length >= MAX_BUILDERS) return;
               applySelection([...selectedLabs, id], true);
             }
           });
@@ -1076,12 +1186,17 @@
         });
       }
 
-      // Copy shareable URL with fallback for iframe environments
+      // Copy shareable URL with fallback for sandboxed iframes
       function copyShareLink() {
         let shareUrl = window.location.href;
         try {
           const u = new URL(window.location.href);
           u.searchParams.set('labs', selectedLabs.join(','));
+          if (playbackSpeed > 1) {
+            u.searchParams.set('speed', String(playbackSpeed));
+          } else {
+            u.searchParams.delete('speed');
+          }
           shareUrl = u.toString();
         } catch (_) {}
 
@@ -1114,12 +1229,27 @@
         }, 1600);
       }
 
-      // Web Audio setup
+      // Web Audio setup with DynamicsCompressorNode master bus
       function initAudio() {
+        if (!soundEnabled) return;
         try {
           if (!audioCtx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             audioCtx = new AudioCtx();
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.85;
+
+            compressor = audioCtx.createDynamicsCompressor();
+            compressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+            compressor.knee.setValueAtTime(18, audioCtx.currentTime);
+            compressor.ratio.setValueAtTime(8, audioCtx.currentTime);
+            compressor.attack.setValueAtTime(0.004, audioCtx.currentTime);
+            compressor.release.setValueAtTime(0.18, audioCtx.currentTime);
+
+            masterGain.connect(compressor);
+            compressor.connect(audioCtx.destination);
+
             const bufferSize = audioCtx.sampleRate * 1.5;
             noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const data = noiseBuffer.getChannelData(0);
@@ -1128,15 +1258,27 @@
             }
           }
           if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
+            audioCtx.resume().catch(() => {});
           }
-        } catch (_) {
-          soundEnabled = false;
-        }
+        } catch (_) {}
       }
 
+      // Unlock AudioContext on first user gesture anywhere on the page
+      function unlockAudioOnGesture() {
+        if (soundEnabled) {
+          initAudio();
+        }
+      }
+      window.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+      window.addEventListener('click', unlockAudioOnGesture, { passive: true });
+      window.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
+
       function playLaunchSound(pan) {
-        if (!soundEnabled || !audioCtx) return;
+        if (!soundEnabled || !audioCtx || !masterGain || audioCtx.state !== 'running') return;
+        const nowMs = performance.now();
+        if (nowMs - lastLaunchSoundTime < 45) return;
+        lastLaunchSoundTime = nowMs;
+
         try {
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
@@ -1145,73 +1287,81 @@
 
           osc.type = 'sine';
           osc.frequency.setValueAtTime(160 + Math.random() * 60, now);
-          osc.frequency.exponentialRampToValueAtTime(520 + Math.random() * 180, now + 0.34);
+          osc.frequency.exponentialRampToValueAtTime(520 + Math.random() * 180, now + 0.32);
 
-          const volScale = Math.max(0.45, 1 - (selectedLabs.length - 3) * 0.06);
+          const volScale = Math.max(0.4, 1 - (selectedLabs.length - 3) * 0.045);
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.022 * volScale, now + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
+          gain.gain.linearRampToValueAtTime(0.022 * volScale, now + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
 
           osc.connect(gain);
           if (panner) {
             panner.pan.value = Math.max(-0.85, Math.min(0.85, pan));
             gain.connect(panner);
-            panner.connect(audioCtx.destination);
+            panner.connect(masterGain);
           } else {
-            gain.connect(audioCtx.destination);
+            gain.connect(masterGain);
           }
           osc.start(now);
-          osc.stop(now + 0.38);
+          osc.stop(now + 0.36);
         } catch (_) {}
       }
 
       function playBurstSound(scale, effect, pan) {
-        if (!soundEnabled || !audioCtx || !noiseBuffer) return;
+        if (!soundEnabled || !audioCtx || !masterGain || !noiseBuffer || audioCtx.state !== 'running') return;
+
+        // Rate-limit to ~18 bursts/sec max for clean distortion-free audio at 12x
+        const nowMs = performance.now();
+        while (burstSoundTimes.length > 0 && nowMs - burstSoundTimes[0] > 1000) {
+          burstSoundTimes.shift();
+        }
+        if (burstSoundTimes.length >= 18) return;
+        burstSoundTimes.push(nowMs);
+
         try {
           const now = audioCtx.currentTime;
           const panner = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
           if (panner) {
             panner.pan.value = Math.max(-0.85, Math.min(0.85, pan));
-            panner.connect(audioCtx.destination);
+            panner.connect(masterGain);
           }
-          const dest = panner || audioCtx.destination;
-          const volScale = Math.max(0.42, 1 - (selectedLabs.length - 3) * 0.065);
+          const dest = panner || masterGain;
+          const volScale = Math.max(0.38, 1 - (selectedLabs.length - 3) * 0.045);
 
           const thump = audioCtx.createOscillator();
           const thumpGain = audioCtx.createGain();
           thump.type = 'sine';
           const baseFreq = effect === 'salute' ? 115 : 85;
           thump.frequency.setValueAtTime(baseFreq * (1.1 - scale * 0.14), now);
-          thump.frequency.exponentialRampToValueAtTime(28, now + 0.32 * scale);
+          thump.frequency.exponentialRampToValueAtTime(28, now + 0.30 * scale);
 
           thumpGain.gain.setValueAtTime(Math.min(0.2, 0.095 * scale * volScale), now);
-          thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35 * scale);
+          thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.33 * scale);
           thump.connect(thumpGain);
           thumpGain.connect(dest);
           thump.start(now);
-          thump.stop(now + 0.38 * scale);
+          thump.stop(now + 0.36 * scale);
 
           const noise = audioCtx.createBufferSource();
           noise.buffer = noiseBuffer;
           const filter = audioCtx.createBiquadFilter();
           filter.type = effect === 'salute' ? 'bandpass' : 'lowpass';
           filter.frequency.setValueAtTime(effect === 'salute' ? 1600 : 1200 + scale * 380, now);
-          filter.frequency.exponentialRampToValueAtTime(220, now + 0.52 * scale);
+          filter.frequency.exponentialRampToValueAtTime(220, now + 0.48 * scale);
 
           const nGain = audioCtx.createGain();
           const peak = (effect === 'salute' ? 0.16 : 0.075 * scale) * volScale;
           nGain.gain.setValueAtTime(peak, now);
-          nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.62 * scale);
+          nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.58 * scale);
 
           noise.connect(filter);
           filter.connect(nGain);
           nGain.connect(dest);
           noise.start(now);
-          noise.stop(now + 0.66 * scale);
+          noise.stop(now + 0.62 * scale);
         } catch (_) {}
       }
 
-      // Build static month labels once
       function buildMonthsRow() {
         monthsRow.innerHTML = '';
         MONTHS.forEach((m, idx) => {
@@ -1222,7 +1372,7 @@
         });
       }
 
-      // Rebuild color-coded release ticks ONLY for currently selected builders
+      // Color-coded vertical launch tick marks filtered strictly to selected builders
       function buildTimelineTicks() {
         ticksLayer.innerHTML = '';
         const dayCounts = {};
@@ -1239,10 +1389,10 @@
           const tick = document.createElement('div');
           tick.className = 'release-tick';
           const pct = ((r.day - 1) / (TOTAL_DAYS - 1)) * 100;
-          const jitter = count > 1 ? (idxOnDay - (count - 1) / 2) * 0.11 : 0;
+          const jitter = count > 1 ? (idxOnDay - (count - 1) / 2) * 0.1 : 0;
           tick.style.left = `${Math.max(0, Math.min(100, pct + jitter))}%`;
 
-          const height = Math.min(12, 6 + (count - 1) * 1.4);
+          const height = Math.min(12, 6 + (count - 1) * 1.3);
           tick.style.height = `${height}px`;
           tick.style.backgroundColor = LABS[r.lab].color;
           tick.style.boxShadow = `0 0 4px ${LABS[r.lab].color}88`;
@@ -1271,7 +1421,6 @@
         }
       }
 
-      // Generate twinkling starfield
       function initStars() {
         stars = [];
         const count = Math.floor((W * horizonY) / 9000);
@@ -1314,31 +1463,35 @@
         return arr[Math.floor(Math.random() * arr.length)];
       }
 
-      // Dynamic scaling factors based on active builder count (1..10)
+      // Dynamic scaling metrics based on active builder count (1..14) and speed (1..12)
       function getScaleMetrics() {
         const n = selectedLabs.length;
-        const burstScale = n <= 3 ? 1.0 : Math.max(0.62, 1.0 - (n - 3) * 0.052);
-        const densityMult = n <= 3 ? 1.0 : Math.max(0.45, 1.0 - (n - 3) * 0.075);
-        const scatterFrac = n <= 3 ? 0.065 : Math.max(0.022, 0.065 - (n - 3) * 0.006);
-        return { burstScale, densityMult, scatterFrac };
+        const burstScale = n <= 3 ? 1.0 : Math.max(0.54, 1.0 - (n - 3) * 0.042);
+        let densityMult = n <= 3 ? 1.0 : Math.max(0.36, 1.0 - (n - 3) * 0.058);
+        if (playbackSpeed >= 4) {
+          densityMult *= Math.max(0.45, 1 - (playbackSpeed - 3) * 0.06);
+        }
+        const colWidth = W / (n + 1);
+        const spreadPx = Math.min(W * 0.065, colWidth * 0.32);
+        return { burstScale, densityMult, spreadPx };
       }
 
-      // Launch a firework shell for a release
       function launchRelease(release) {
         const xFrac = labPositions[release.lab];
         if (xFrac === undefined) return;
 
-        const { scatterFrac } = getScaleMetrics();
+        const { spreadPx } = getScaleMetrics();
         const padX = W * xFrac;
-        const spreadX = (Math.random() * 2 - 1) * W * scatterFrac;
-        const targetX = Math.max(W * 0.05, Math.min(W * 0.95, padX + spreadX));
+        const spreadX = (Math.random() * 2 - 1) * spreadPx;
+        const targetX = Math.max(W * 0.04, Math.min(W * 0.96, padX + spreadX));
 
         const normScale = Math.max(0, Math.min(1, (release.scale - 0.7) / 0.8));
         const minAlt = 0.14 + (1 - normScale) * 0.22;
         const maxAlt = 0.28 + (1 - normScale) * 0.28;
         const targetY = H * rand(minAlt, maxAlt);
 
-        const flightDuration = rand(0.54, 0.80);
+        const speedFactor = playbackSpeed >= 4 ? Math.max(0.45, 1 - (playbackSpeed - 3) * 0.055) : 1;
+        const flightDuration = rand(0.52, 0.78) * speedFactor;
         const startY = horizonY - 4;
 
         shells.push({
@@ -1361,17 +1514,17 @@
         playLaunchSound(pan);
       }
 
-      // Spawn floating model name label (clean white text + subtle lab glow, NO dates, NO dots)
+      // Floating model name labels: clean white text + subtle lab glow, NO dates, NO dots
       function spawnLabel(x, y, release) {
         const n = selectedLabs.length;
-        const sizeAdjust = n >= 7 ? -1.5 : n >= 5 ? -0.8 : 0;
-        const fontSize = Math.round(Math.max(10, Math.min(14, 11.5 + (release.scale - 0.7) * 3.5 + sizeAdjust)));
+        const sizeAdjust = n >= 9 ? -1.8 : n >= 6 ? -1.0 : 0;
+        const fontSize = Math.round(Math.max(10, Math.min(13.5, 11.5 + (release.scale - 0.7) * 3.0 + sizeAdjust)));
         const estWidth = release.name.length * fontSize * 0.56;
-        const margin = 12;
+        const margin = 10;
         let lx = Math.max(estWidth / 2 + margin, Math.min(W - estWidth / 2 - margin, x));
-        let ly = Math.max(54, Math.min(horizonY - 32, y - 10));
+        let ly = Math.max(54, Math.min(horizonY - 30, y - 10));
 
-        const minY = fontSize + 8;
+        const minY = fontSize + 7;
         for (let iter = 0; iter < 5; iter++) {
           let moved = false;
           for (let i = 0; i < labels.length; i++) {
@@ -1379,19 +1532,24 @@
             if (other.age > other.life * 0.85) continue;
             const dx = Math.abs(lx - other.x);
             const dy = Math.abs(ly - other.y);
-            const minX = (estWidth + other.width) * 0.46 + 8;
+            const minX = (estWidth + other.width) * 0.45 + 6;
             if (dx < minX && dy < minY) {
               ly += (ly < other.y ? -minY : minY);
-              ly = Math.max(52, Math.min(horizonY - 30, ly));
+              ly = Math.max(52, Math.min(horizonY - 28, ly));
               moved = true;
             }
           }
           if (!moved) break;
         }
 
-        // Cap simultaneous labels cleanly when 8-10 builders fire together
-        if (labels.length > 26) {
+        if (labels.length > 30) {
           labels.shift();
+        }
+
+        // Gracefully shorten label lifespans at higher speeds (>= 4x)
+        let baseLife = n >= 9 ? 2.1 : 2.6;
+        if (playbackSpeed >= 4) {
+          baseLife = Math.max(0.85, baseLife - (playbackSpeed - 3) * 0.16);
         }
 
         labels.push({
@@ -1402,11 +1560,10 @@
           fontSize,
           glowColor: LABS[release.lab].color,
           age: 0,
-          life: n >= 7 ? 2.3 : 2.7
+          life: baseLife
         });
       }
 
-      // Particle factory with hard 3200 cap for 60fps
       function addParticle(opts) {
         if (particles.length >= PARTICLE_CAP) return;
         particles.push({
@@ -1433,7 +1590,6 @@
         });
       }
 
-      // Detonate firework with distinct physics per effect type
       function detonate(x, y, release) {
         const { burstScale, densityMult } = getScaleMetrics();
         const s = release.scale * burstScale;
@@ -1446,7 +1602,7 @@
         spawnLabel(x, y, release);
 
         if (eff === 'kamuro') {
-          const count = Math.max(24, Math.round(92 * s * d));
+          const count = Math.max(18, Math.round(90 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
             const speed = rand(45, 185) * s;
@@ -1458,11 +1614,11 @@
               drag: 0.955,
               color: pick(colors),
               size: rand(1.6, 2.7),
-              life: rand(1.85, 2.6),
+              life: rand(1.8, 2.5),
               glitter: true
             });
           }
-          const coreCount = Math.max(12, Math.round(28 * d));
+          const coreCount = Math.max(10, Math.round(26 * d));
           for (let i = 0; i < coreCount; i++) {
             const angle = (i / coreCount) * Math.PI * 2;
             const speed = rand(28, 60) * s;
@@ -1478,7 +1634,7 @@
             });
           }
         } else if (eff === 'chrysanthemum') {
-          const count = Math.max(22, Math.round(74 * s * d));
+          const count = Math.max(18, Math.round(72 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2 + rand(-0.04, 0.04);
             const speed = rand(100, 170) * s;
@@ -1494,7 +1650,7 @@
             });
           }
         } else if (eff === 'crossette') {
-          const count = Math.max(8, Math.round(18 * s * d));
+          const count = Math.max(7, Math.round(18 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2 + rand(-0.1, 0.1);
             const speed = rand(105, 160) * s;
@@ -1512,7 +1668,7 @@
             });
           }
         } else if (eff === 'comet') {
-          const count = Math.max(14, Math.round(34 * s * d));
+          const count = Math.max(12, Math.round(34 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = -Math.PI / 2 + rand(-0.9, 0.9);
             const speed = rand(125, 220) * s;
@@ -1529,7 +1685,7 @@
             });
           }
         } else if (eff === 'peony') {
-          const count = Math.max(20, Math.round(60 * s * d));
+          const count = Math.max(16, Math.round(58 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
             const speed = rand(70, 150) * s;
@@ -1547,10 +1703,10 @@
           }
         } else if (eff === 'bouquet') {
           const clusters = 3 + (release.scale > 1.15 ? 1 : 0);
-          const perCluster = Math.max(10, Math.round(22 * d));
+          const perCluster = Math.max(8, Math.round(22 * d));
           for (let c = 0; c < clusters; c++) {
-            const offset = (c - (clusters - 1) / 2) * 52 * s;
-            const cx = Math.max(36, Math.min(W - 36, x + offset));
+            const offset = (c - (clusters - 1) / 2) * 50 * s;
+            const cx = Math.max(32, Math.min(W - 32, x + offset));
             const cy = y + Math.abs(c - (clusters - 1) / 2) * 16;
             const col = colors[c % colors.length];
             for (let i = 0; i < perCluster; i++) {
@@ -1569,7 +1725,7 @@
             }
           }
         } else if (eff === 'dahlia') {
-          const count = Math.max(14, Math.round(28 * s * d));
+          const count = Math.max(12, Math.round(28 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2 + rand(-0.08, 0.08);
             const speed = rand(92, 165) * s;
@@ -1580,14 +1736,14 @@
               gravity: 34,
               drag: 0.965,
               color: colors[i % colors.length],
-              size: rand(3.0, 4.1),
+              size: rand(3.0, 4.0),
               life: rand(1.2, 1.7)
             });
           }
         } else if (eff === 'peeling_dahlia') {
           const rings = Math.min(colors.length, 4);
           for (let r = 0; r < rings; r++) {
-            const count = Math.max(12, Math.round((22 + r * 5) * d));
+            const count = Math.max(10, Math.round((22 + r * 5) * d));
             const speed = (62 + r * 36) * s;
             const col = colors[r % colors.length];
             for (let i = 0; i < count; i++) {
@@ -1605,9 +1761,9 @@
             }
           }
         } else if (eff === 'waterfall') {
-          const count = Math.max(22, Math.round(70 * s * d));
+          const count = Math.max(18, Math.round(68 * s * d));
           for (let i = 0; i < count; i++) {
-            const spread = rand(-90, 90) * s;
+            const spread = rand(-88, 88) * s;
             addParticle({
               x: x + spread * 0.35,
               y: y + rand(-12, 12),
@@ -1617,12 +1773,12 @@
               drag: 0.955,
               color: pick(colors),
               size: rand(1.6, 2.4),
-              life: rand(1.75, 2.5),
+              life: rand(1.75, 2.45),
               glitter: true
             });
           }
         } else if (eff === 'tourbillon') {
-          const count = Math.max(18, Math.round(48 * s * d));
+          const count = Math.max(16, Math.round(46 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
             const speed = rand(82, 140) * s;
@@ -1639,7 +1795,7 @@
             });
           }
         } else if (eff === 'strobe') {
-          const count = Math.max(18, Math.round(54 * s * d));
+          const count = Math.max(16, Math.round(52 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
             const speed = rand(50, 140) * s;
@@ -1651,15 +1807,15 @@
               drag: 0.958,
               color: pick(colors),
               size: rand(2.0, 2.9),
-              life: rand(1.45, 2.15),
+              life: rand(1.45, 2.1),
               strobe: true,
               strobeFreq: rand(16, 26),
               trail: false
             });
           }
         } else if (eff === 'salute') {
-          skyFlash = Math.min(0.42, 0.25 * release.scale);
-          const count = Math.max(20, Math.round(64 * s * d));
+          skyFlash = Math.min(0.4, 0.24 * release.scale);
+          const count = Math.max(18, Math.round(60 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
             const speed = (i % 2 === 0 ? 185 : 118) * s;
@@ -1675,7 +1831,7 @@
             });
           }
         } else if (eff === 'helix') {
-          const perStrand = Math.max(12, Math.round(26 * s * d));
+          const perStrand = Math.max(10, Math.round(24 * s * d));
           for (let st = 0; st < 2; st++) {
             const phase = st * Math.PI;
             const col = colors[st % colors.length];
@@ -1716,7 +1872,7 @@
             }
           }
         } else if (eff === 'cyclone') {
-          const count = Math.max(20, Math.round(62 * s * d));
+          const count = Math.max(18, Math.round(60 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
             const speed = rand(92, 140) * s;
@@ -1735,7 +1891,7 @@
         } else if (eff === 'ring' || eff === 'double_ring') {
           const rings = eff === 'double_ring' ? 2 : 1;
           for (let r = 0; r < rings; r++) {
-            const count = Math.max(16, Math.round((34 + r * 12) * d));
+            const count = Math.max(14, Math.round((34 + r * 12) * d));
             const speed = (r === 0 ? 112 : 66) * s;
             const col = colors[r % colors.length];
             for (let i = 0; i < count; i++) {
@@ -1753,7 +1909,7 @@
             }
           }
         } else if (eff === 'willow') {
-          const count = Math.max(22, Math.round(68 * s * d));
+          const count = Math.max(18, Math.round(66 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
             const speed = rand(62, 150) * s;
@@ -1765,13 +1921,13 @@
               drag: 0.958,
               color: colors[i % colors.length],
               size: 1.85,
-              life: rand(1.85, 2.6),
+              life: rand(1.85, 2.55),
               glitter: true
             });
           }
         } else if (eff === 'aurora') {
           for (let l = 0; l < 3; l++) {
-            const count = Math.max(12, Math.round(28 * d));
+            const count = Math.max(10, Math.round(28 * d));
             const speed = (62 + l * 38) * s;
             const col = colors[l % colors.length];
             for (let i = 0; i < count; i++) {
@@ -1792,7 +1948,7 @@
           }
         } else {
           // 'leaves'
-          const count = Math.max(16, Math.round(48 * s * d));
+          const count = Math.max(14, Math.round(46 * s * d));
           for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
             const speed = rand(35, 108) * s;
@@ -1804,7 +1960,7 @@
               drag: 0.945,
               color: pick(colors),
               size: rand(1.5, 2.2),
-              life: rand(1.55, 2.3),
+              life: rand(1.55, 2.25),
               flutter: true,
               glitter: true,
               trail: false
@@ -1813,7 +1969,6 @@
         }
       }
 
-      // Trigger all active releases between prevDay and nextDay
       function triggerReleasesInRange(prevDay, nextDay, isScrub) {
         if (nextDay <= prevDay) return;
         const now = performance.now();
@@ -1821,7 +1976,7 @@
         for (let i = 0; i < activeReleases.length; i++) {
           const r = activeReleases[i];
           if (r.day > prevDay && r.day <= nextDay) {
-            if (isScrub && launched >= 5 && now - lastScrubLaunchTime < 65) {
+            if (isScrub && launched >= 6 && now - lastScrubLaunchTime < 65) {
               continue;
             }
             launchRelease(r);
@@ -1848,10 +2003,7 @@
       }
 
       railContainer.addEventListener('pointerdown', (e) => {
-        if (isPendingStart) {
-          cancelPendingStart();
-          updatePlayButtonUI();
-        }
+        if (soundEnabled) initAudio();
         isDragging = true;
         railContainer.setPointerCapture(e.pointerId);
         setDayFromClientX(e.clientX);
@@ -1871,7 +2023,7 @@
         isDragging = false;
       });
 
-      // Top bar events
+      // Top bar & popover events
       buildersToggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         setDrawerOpen(!drawerOpen);
@@ -1882,60 +2034,52 @@
         copyShareLink();
       });
 
-      // Close drawer when clicking outside on the canvas
+      speedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSpeedOpen(!speedOpen);
+      });
+
+      // Close open popovers on outside click
       document.addEventListener('pointerdown', (e) => {
-        if (!drawerOpen) return;
-        const wrap = document.getElementById('topBarWrap');
-        if (!wrap.contains(e.target)) {
+        if (drawerOpen && !topBarWrap.contains(e.target)) {
           setDrawerOpen(false);
+        }
+        if (speedOpen && !speedWrap.contains(e.target)) {
+          setSpeedOpen(false);
         }
       });
 
-      // Play/Pause toggle: 1-second delay on Play, auto-collapse drawer, no loop
+      // Play/Pause toggle: immediate 0ms start, auto-collapse popovers, stops at Dec end
       playPauseBtn.addEventListener('click', () => {
-        if (isPlaying || isPendingStart) {
-          cancelPendingStart();
+        if (soundEnabled) initAudio();
+        if (isPlaying) {
           isPlaying = false;
           updatePlayButtonUI();
         } else {
-          if (drawerOpen) {
-            setDrawerOpen(false);
-          }
+          if (drawerOpen) setDrawerOpen(false);
+          if (speedOpen) setSpeedOpen(false);
           if (currentDay >= TOTAL_DAYS) {
             currentDay = 1;
             updateTimelineUI();
           }
-          isPendingStart = true;
+          isPlaying = true;
           updatePlayButtonUI();
-          startDelayTimer = setTimeout(() => {
-            startDelayTimer = null;
-            isPendingStart = false;
-            isPlaying = true;
-            updatePlayButtonUI();
-          }, START_DELAY_MS);
         }
       });
 
-      // Sound toggle
+      // Sound toggle (ON by default)
       soundBtn.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         if (soundEnabled) {
           initAudio();
         }
-        soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
-        soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
-      });
-
-      // Speed cycle
-      speedBtn.addEventListener('click', () => {
-        speedIndex = (speedIndex + 1) % SPEEDS.length;
-        speedBtn.textContent = `${SPEEDS[speedIndex]}×`;
+        updateSoundButtonUI();
       });
 
       // Main update loop
       function update(dt, timeSec) {
         if (isPlaying && !isDragging) {
-          const daysPerSec = (TOTAL_DAYS - 1) / (BASE_DURATION_SEC / SPEEDS[speedIndex]);
+          const daysPerSec = (TOTAL_DAYS - 1) / (BASE_DURATION_SEC / playbackSpeed);
           const prevDay = currentDay;
           currentDay += daysPerSec * dt;
           if (currentDay >= TOTAL_DAYS) {
@@ -1967,7 +2111,7 @@
         skyCtx.save();
         skyCtx.globalCompositeOperation = 'lighter';
 
-        // Update & draw ascending shells
+        // Ascending shells
         for (let i = shells.length - 1; i >= 0; i--) {
           const sh = shells[i];
           sh.t += dt / sh.duration;
@@ -1996,7 +2140,7 @@
           }
         }
 
-        // Update & draw burst particles
+        // Burst particles
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.age += dt;
@@ -2084,7 +2228,7 @@
         }
         skyCtx.restore();
 
-        // Update floating model name labels
+        // Floating model name labels
         for (let i = labels.length - 1; i >= 0; i--) {
           const l = labels[i];
           l.age += dt;
@@ -2110,7 +2254,7 @@
           ctx.fillRect(0, 0, W, horizonY);
         }
 
-        // 2. Twinkling stars
+        // 2. Twinkling starfield
         for (let i = 0; i < stars.length; i++) {
           const st = stars[i];
           const a = st.baseAlpha * (0.65 + 0.35 * Math.sin(timeSec * st.speed + st.phase));
@@ -2123,7 +2267,7 @@
         // 3. Fireworks sky layer
         ctx.drawImage(skyCanvas, 0, 0, W, horizonY);
 
-        // 4. Mirror-like harbor water surface
+        // 4. Calm dark mirror-like harbor water surface
         const waterH = H - horizonY;
         const waterGrad = ctx.createLinearGradient(0, horizonY, 0, H);
         waterGrad.addColorStop(0, '#040915');
@@ -2164,11 +2308,12 @@
           ctx.restore();
         }
 
-        // Dynamic barge width & font sizing for 1..10 builders
+        // Dynamic barge width, spacing, and 2-row staggered label metrics
         const n = selectedLabs.length;
-        const slotWidth = W / Math.max(n + 1, 3);
-        const barW = Math.max(24, Math.min(84, slotWidth * 0.56));
-        const labelFontSize = (n >= 8 || W < 640) ? 8.5 : n >= 6 ? 9.5 : 11;
+        const spacingPx = (W * 0.88) / Math.max(n, 1);
+        const barW = Math.max(18, Math.min(84, spacingPx * 0.56));
+        const useStagger = n > 7 || spacingPx < 105;
+        const labelFontSize = useStagger ? (W < 640 ? 8.5 : 9.5) : 11;
 
         // Reflected glowing pillars from active barges
         for (let i = 0; i < n; i++) {
@@ -2199,7 +2344,7 @@
         ctx.lineTo(W, horizonY);
         ctx.stroke();
 
-        // 7. Active pyrotechnic launch barges + labels
+        // 7. Active pyrotechnic launch barges + staggered labels when dense
         for (let i = 0; i < n; i++) {
           const id = selectedLabs[i];
           const lab = LABS[id];
@@ -2219,14 +2364,30 @@
           ctx.fillRect(px - barW / 2, horizonY - 2, barW, 2.5);
           ctx.restore();
 
+          const isLowerRow = useStagger && (i % 2 === 1);
+          const labelY = isLowerRow ? horizonY + 25 : horizonY + 9;
+
+          // Subtle faint vertical connector tick for staggered lower-row labels
+          if (isLowerRow) {
+            ctx.save();
+            ctx.strokeStyle = lab.color;
+            ctx.globalAlpha = 0.28 * glowMult;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(px, horizonY + 2);
+            ctx.lineTo(px, labelY - 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
           ctx.save();
           ctx.font = `600 ${labelFontSize}px Inter, system-ui, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.fillStyle = isAnthropicDec ? 'rgba(248, 250, 252, 0.45)' : 'rgba(248, 250, 252, 0.88)';
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+          ctx.fillStyle = isAnthropicDec ? 'rgba(248, 250, 252, 0.42)' : 'rgba(248, 250, 252, 0.88)';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
           ctx.shadowBlur = 6;
-          ctx.fillText(lab.label, px, horizonY + 10);
+          ctx.fillText(lab.label, px, labelY);
           ctx.restore();
         }
 
@@ -2277,9 +2438,14 @@
       window.onload = function () {
         resize();
         buildMonthsRow();
-        applySelection(parseInitialLabs(), false);
+        const initial = parseInitialState();
+        playbackSpeed = initial.speed;
+        buildSpeedPopover();
+        setSpeed(playbackSpeed);
+        applySelection(initial.labs, false);
         updateTimelineUI();
         updatePlayButtonUI();
+        updateSoundButtonUI();
         requestAnimationFrame(loop);
       };
     })();
